@@ -106,7 +106,7 @@
             color: var(--muted);
         }
 
-        input {
+        input, select {
             width: 100%;
             padding: 12px 14px;
             margin-top: 6px;
@@ -122,7 +122,7 @@
 
         input::placeholder { color: var(--muted); opacity: 0.7; }
 
-        input:focus {
+        input:focus, select:focus {
             border-color: var(--accent);
             box-shadow: 0 0 0 3px var(--accent-soft);
         }
@@ -205,9 +205,15 @@
     <div class="kart">
         <div class="etiket">ML · Lineer Regresyon</div>
         <h1>Ev Fiyat Tahmin Aracı</h1>
-        <p class="aciklama">Evin temel özelliklerini girerek tahmini piyasa değerini ve m² birim fiyatını hesaplayın.</p>
+        <p class="aciklama">Şehir ve ev özelliklerini seçerek tahmini piyasa değerini ve m² birim fiyatını hesaplayın.</p>
 
         <form method="POST">
+            <label>Şehir <span>konum</span></label>
+            <select name="sehir" required>
+                <option value="0" {% if secili_sehir_kodu == 0 %}selected{% endif %}>Afyonkarahisar</option>
+                <option value="1" {% if secili_sehir_kodu == 1 %}selected{% endif %}>Eskişehir</option>
+            </select>
+
             <label>Metrekare <span>m²</span></label>
             <input type="number" name="m2" min="20" max="500" required placeholder="Örn: 120">
 
@@ -222,7 +228,7 @@
 
         {% if tahmin %}
         <div class="sonuc">
-            <div class="sonuc-etiket">Tahmini Piyasa Değeri</div>
+            <div class="sonuc-etiket">{{ secili_sehir }} · Tahmini Değer</div>
             <strong>{{ tahmin }} TL</strong>
             <div class="m2-bilgi">
                 <span>Ortalama m² fiyatı</span>
