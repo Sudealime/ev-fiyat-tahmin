@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ev Fiyat & Metrekare Tahmini</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .kart {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 400px;
+        }
+        h1 { font-size: 22px; color: #1e293b; margin-top: 0; }
+        p { color: #64748b; font-size: 14px; }
+        label { display: block; margin-top: 14px; font-weight: 600; font-size: 14px; color: #334155; }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover { background: #1d4ed8; }
+        .sonuc {
+            margin-top: 20px;
+            padding: 16px;
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            border-radius: 8px;
+        }
+        .sonuc strong { font-size: 20px; color: #1e40af; }
+    </style>
+</head>
+<body>
+    <div class="kart">
+        <h1>Ev Fiyat Tahmin Aracı</h1>
+        <p>Lineer Regresyon modeli ile tahmini ev değerini ve m² birim fiyatını hesaplayın.</p>
+        <form method="POST">
+            <label>Metrekare (m²)</label>
+            <input type="number" name="m2" min="20" max="500" required placeholder="Örn: 120">
+
+            <label>Oda Sayısı</label>
+            <input type="number" name="oda" min="1" max="10" required placeholder="Örn: 3">
+
+            <label>Bina Yaşı</label>
+            <input type="number" name="yas" min="0" max="100" required placeholder="Örn: 5">
+
+            <button type="submit">Fiyatı Tahmin Et</button>
+        </form>
+
+        {% if tahmin %}
+        <div class="sonuc">
+            <div>Tahmini Fiyat:</div>
+            <strong>{{ tahmin }} TL</strong>
+            <div style="margin-top:8px; font-size:14px; color:#334155;">
+                Ortalama m² Birim Fiyatı: <b>{{ m2_fiyat }} TL</b>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
